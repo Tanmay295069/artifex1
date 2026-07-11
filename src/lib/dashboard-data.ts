@@ -23,11 +23,13 @@ export async function getStudentDashboardData() {
   const allCourses = await Course.find().lean();
 
   const entries = courses.map((course) => {
+
     const enrollment = enrollments.find((item) => item.courseId.toString() === course._id.toString());
     return {
       ...course,
       progress: enrollment?.progress || 0,
     };
+    console.log("282882");
   });
 
   return {
